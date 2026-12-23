@@ -8,7 +8,7 @@ TL-029,Contact Page - Page Load and Display,Contact Page > Page Load,Critical,Sm
 - No 404 or 500 errors
 - Header and footer are visible
 - Main contact form is visible",1m
-TL-030,Contact Form - All Fields Display,Contact Page > Form Display,Critical,Visual,Automated,"- Contact page loaded","1. Locate the main contact form
+TL-030,Contact Form - All Fields Display,Contact Page > Form Display,Critical,Visual,Automated,- Contact page loaded,"1. Locate the main contact form
 2. Identify all form fields
 3. Verify field labels are visible
 4. Check for required field indicators","- Name field visible with label
@@ -17,7 +17,7 @@ TL-030,Contact Form - All Fields Display,Contact Page > Form Display,Critical,Vi
 - Message/Comment textarea visible
 - Submit button is visible and enabled
 - Required fields marked with asterisk or 'Required' label",1m
-TL-031,Contact Form - Valid Submission,Contact Page > Form Functionality,Critical,Functional,Automated,"- Contact page loaded
+TL-031,Contact Form - Valid Submission,Contact Page > Form Functionality,Critical,Functional,Specified,"- Contact page loaded
 - Form is empty","1. Fill in Name: 'John Doe'
 2. Fill in Email: 'john.doe@example.com'
 3. Fill in Phone: '+1-555-0123' (if present)
@@ -36,7 +36,7 @@ TL-032,Contact Form - Required Field Validation,Contact Page > Form Validation,C
 - Form does not submit
 - Error messages are displayed near respective fields
 - Focus moves to first invalid field",2m
-TL-033,Contact Form - Email Format Validation,Contact Page > Form Validation,Critical,Functional,Automated,"- Contact page loaded","1. Fill in Name: 'John Doe'
+TL-033,Contact Form - Email Format Validation,Contact Page > Form Validation,Critical,Functional,Specified,- Contact page loaded,"1. Fill in Name: 'John Doe'
 2. Fill in Email: 'invalid-email'
 3. Fill in Message: 'Test'
 4. Click Submit
@@ -46,7 +46,7 @@ TL-033,Contact Form - Email Format Validation,Contact Page > Form Validation,Cri
 - Email field is highlighted/outlined in red
 - User can correct the email and resubmit
 - Valid format: test@example.com passes validation",2m
-TL-034,Contact Form - Name Field Validation,Contact Page > Form Validation,High,Functional,Automated,"- Contact page loaded","1. Test with empty name (already covered in TL-032)
+TL-034,Contact Form - Name Field Validation,Contact Page > Form Validation,High,Functional,Specified,- Contact page loaded,"1. Test with empty name (already covered in TL-032)
 2. Test with single character: 'A'
 3. Test with numbers: '12345'
 4. Test with special chars: '@#$%'
@@ -56,7 +56,7 @@ TL-034,Contact Form - Name Field Validation,Contact Page > Form Validation,High,
 - Maximum length enforced (typically 100-255 chars)
 - No SQL injection possible
 - XSS attempts blocked: '<script>alert(1)</script>'",3m
-TL-035,Contact Form - Phone Number Validation,Contact Page > Form Validation,High,Functional,Automated,"- Contact page loaded
+TL-035,Contact Form - Phone Number Validation,Contact Page > Form Validation,High,Functional,Specified,"- Contact page loaded
 - Phone field is present","1. Test with valid formats: '+1-555-0123', '555-0123', '(555) 012-3456'
 2. Test with invalid: 'abc123', '123'
 3. Test with international: '+44 20 1234 5678'
@@ -65,7 +65,7 @@ TL-035,Contact Form - Phone Number Validation,Contact Page > Form Validation,Hig
 - International numbers accepted (if supported)
 - If optional: blank submission allowed
 - If required: blank submission blocked",2m
-TL-036,Contact Form - Message Field Validation,Contact Page > Form Validation,High,Functional,Automated,"- Contact page loaded","1. Leave message blank (if required)
+TL-036,Contact Form - Message Field Validation,Contact Page > Form Validation,High,Functional,Specified,- Contact page loaded,"1. Leave message blank (if required)
 2. Enter 1 character
 3. Enter maximum allowed characters (find limit)
 4. Enter beyond maximum (if limit exists)
@@ -75,7 +75,7 @@ TL-036,Contact Form - Message Field Validation,Contact Page > Form Validation,Hi
 - Character counter visible (if implemented)
 - Special characters and emojis handled gracefully
 - No truncation without warning",3m
-TL-037,Contact Form - Submit Button States,Contact Page > Form Functionality,High,Functional,Automated,"- Contact page loaded","1. Verify button initial state (enabled)
+TL-037,Contact Form - Submit Button States,Contact Page > Form Functionality,High,Functional,Specified,- Contact page loaded,"1. Verify button initial state (enabled)
 2. Fill form and submit
 3. Observe button during submission
 4. Verify button after successful submission","- Button enabled initially
@@ -83,7 +83,7 @@ TL-037,Contact Form - Submit Button States,Contact Page > Form Functionality,Hig
 - Button text changes: 'Submit' → 'Submitting...' or shows spinner
 - Button re-enables after submission completes
 - Button remains clickable after error",2m
-TL-038,Contact Form - Error Handling Network Failure,Contact Page > Error Handling,High,Negative,Automated,"- Contact page loaded
+TL-038,Contact Form - Error Handling Network Failure,Contact Page > Error Handling,High,Negative,Specified,"- Contact page loaded
 - Network throttling or offline mode enabled","1. Fill out form completely with valid data
 2. Enable offline mode or disconnect internet
 3. Click Submit
@@ -92,7 +92,7 @@ TL-038,Contact Form - Error Handling Network Failure,Contact Page > Error Handli
 - User can retry submission
 - No silent failure
 - Error message is user-friendly (not technical jargon)",2m
-TL-039,Contact Form - Server Error Handling (500),Contact Page > Error Handling,High,Negative,Automated,"- Contact page loaded
+TL-039,Contact Form - Server Error Handling (500),Contact Page > Error Handling,High,Negative,Specified,"- Contact page loaded
 - Mock server to return 500 error","1. Fill out form with valid data
 2. Submit form (server returns 500)
 3. Observe error handling","- Error message: 'Something went wrong. Please try again later.'
@@ -100,13 +100,13 @@ TL-039,Contact Form - Server Error Handling (500),Contact Page > Error Handling,
 - User can retry
 - Error logged for debugging (check console)
 - Contact email or phone provided as alternative",2m
-TL-040,Contact Form - Duplicate Submission Prevention,Contact Page > Security,Critical,Functional,Automated,"- Contact page loaded","1. Fill form with valid data
+TL-040,Contact Form - Duplicate Submission Prevention,Contact Page > Security,Critical,Functional,Specified,- Contact page loaded,"1. Fill form with valid data
 2. Click Submit button rapidly 5 times
 3. Verify only one submission goes through","- Button disables after first click
 - Only one request sent to server (check network tab)
 - No duplicate emails sent
 - Success message shown once",2m
-TL-041,Contact Form - XSS Prevention,Contact Page > Security,Critical,Security,Automated,"- Contact page loaded","1. Enter XSS payload in Name: '<script>alert(""XSS"")</script>'
+TL-041,Contact Form - XSS Prevention,Contact Page > Security,Critical,Security,Specified,- Contact page loaded,"1. Enter XSS payload in Name: '<script>alert(""XSS"")</script>'
 2. Enter XSS in Message: '<img src=x onerror=alert(1)>'
 3. Submit form
 4. Check if scripts execute","- Scripts do NOT execute
@@ -114,7 +114,7 @@ TL-041,Contact Form - XSS Prevention,Contact Page > Security,Critical,Security,A
 - Success page does not show unsanitized input
 - Backend sanitizes before storing
 - No alert boxes appear",2m
-TL-042,Contact Form - SQL Injection Prevention,Contact Page > Security,Critical,Security,Automated,"- Contact page loaded","1. Enter SQL payload in Name: 'admin'' OR ''1''=''1'
+TL-042,Contact Form - SQL Injection Prevention,Contact Page > Security,Critical,Security,Specified,- Contact page loaded,"1. Enter SQL payload in Name: 'admin'' OR ''1''=''1'
 2. Enter in Email: 'test@example.com; DROP TABLE users;--'
 3. Submit form
 4. Verify form handles safely","- Form submission succeeds or fails gracefully
@@ -131,14 +131,14 @@ TL-043,Contact Form - CSRF Protection,Contact Page > Security,High,Security,Manu
 - Submission from different origin/tab is rejected
 - Error message: 'Invalid request' or 'Session expired'
 - Legitimate submissions still work",3m
-TL-044,Contact Form - Field Character Encoding,Contact Page > Form Validation,Medium,Functional,Automated,"- Contact page loaded","1. Enter non-ASCII characters in Name: 'José García', 'Müller', '中文'
+TL-044,Contact Form - Field Character Encoding,Contact Page > Form Validation,Medium,Functional,Specified,- Contact page loaded,"1. Enter non-ASCII characters in Name: 'José García', 'Müller', '中文'
 2. Enter accented chars in message: 'Café, naïve'
 3. Submit form
 4. Verify data is preserved","- All Unicode characters accepted
 - Data stored correctly without corruption
 - Confirmation displays correct characters
 - Email received shows correct encoding",2m
-TL-045,Contact Form - Autofill Compatibility,Contact Page > Usability,Medium,Functional,Automated,"- Browser autofill enabled
+TL-045,Contact Form - Autofill Compatibility,Contact Page > Usability,Medium,Functional,Specified,"- Browser autofill enabled
 - User has saved contact information","1. Click in Name field
 2. Select autofill suggestion
 3. Verify all fields populate correctly
@@ -147,7 +147,7 @@ TL-045,Contact Form - Autofill Compatibility,Contact Page > Usability,Medium,Fun
 - Email, Name, Phone all map correctly
 - Form can be submitted with autofilled data
 - No JavaScript errors",1m
-TL-046,Contact Form - Tab Navigation,Contact Page > Accessibility,High,Accessibility,Automated,"- Contact page loaded","1. Click in Name field
+TL-046,Contact Form - Tab Navigation,Contact Page > Accessibility,High,Accessibility,Specified,- Contact page loaded,"1. Click in Name field
 2. Press Tab key
 3. Verify focus moves to Email
 4. Continue tabbing through all fields
@@ -167,7 +167,7 @@ TL-047,Contact Form - Screen Reader Compatibility,Contact Page > Accessibility,H
 - Error messages read aloud
 - Instructions are clear
 - ARIA labels present where needed",5m
-TL-048,Contact Form - Mobile Responsiveness,Contact Page > Responsive,High,Responsive,Automated,"- Mobile viewport: 375x667px","1. Load contact page on mobile viewport
+TL-048,Contact Form - Mobile Responsiveness,Contact Page > Responsive,High,Responsive,Specified,- Mobile viewport: 375x667px,"1. Load contact page on mobile viewport
 2. Verify form layout
 3. Fill out form on mobile
 4. Submit form","- Form fields stack vertically
@@ -176,7 +176,7 @@ TL-048,Contact Form - Mobile Responsiveness,Contact Page > Responsive,High,Respo
 - Submit button is easily tappable (min 44x44px)
 - No horizontal scrolling
 - Virtual keyboard doesn't obscure submit button",2m
-TL-049,Contact Form - Placeholder Text,Contact Page > Usability,Medium,Visual,Automated,"- Contact page loaded","1. Observe placeholder text in each field
+TL-049,Contact Form - Placeholder Text,Contact Page > Usability,Medium,Visual,Specified,- Contact page loaded,"1. Observe placeholder text in each field
 2. Click in field and verify placeholder disappears
 3. Type text and verify placeholder not visible
 4. Clear field and verify placeholder returns","- Placeholder text is helpful: 'Enter your full name', 'you@example.com'
@@ -184,7 +184,7 @@ TL-049,Contact Form - Placeholder Text,Contact Page > Usability,Medium,Visual,Au
 - Placeholder is not used as label (labels are separate)
 - Placeholder text has sufficient color contrast
 - Placeholder reappears if field cleared",1m
-TL-050,Booking Widget - Display and Load,Contact Page > Booking Widget,Critical,Functional,Automated,"- Navigate to contact page with hash: /contact/#booking-app","1. Navigate to testifysolutions.net/contact/#booking-app
+TL-050,Booking Widget - Display and Load,Contact Page > Booking Widget,Critical,Functional,Automated,- Navigate to contact page with hash: /contact/#booking-app,"1. Navigate to testifysolutions.net/contact/#booking-app
 2. Verify page scrolls to booking section
 3. Verify booking widget/calendar loads
 4. Check for iframe or embedded tool","- Page auto-scrolls to booking section
@@ -192,7 +192,7 @@ TL-050,Booking Widget - Display and Load,Contact Page > Booking Widget,Critical,
 - Calendar/scheduling interface loads
 - No 'Failed to load' errors
 - Widget is interactive (can click dates)",2m
-TL-051,Booking Widget - Date Selection,Contact Page > Booking Widget,Critical,Functional,Automated,"- Booking widget loaded","1. Open booking calendar
+TL-051,Booking Widget - Date Selection,Contact Page > Booking Widget,Critical,Functional,Specified,- Booking widget loaded,"1. Open booking calendar
 2. Select a date in the future
 3. Verify available time slots appear
 4. Select a time slot
@@ -202,7 +202,7 @@ TL-051,Booking Widget - Date Selection,Contact Page > Booking Widget,Critical,Fu
 - Time slots appear after date selection
 - Selected date is highlighted
 - Time slots respect business hours",3m
-TL-052,Booking Widget - Form Submission,Contact Page > Booking Widget,Critical,Functional,Automated,"- Date and time selected in booking widget","1. Fill in booking form: Name, Email, Phone
+TL-052,Booking Widget - Form Submission,Contact Page > Booking Widget,Critical,Functional,Specified,- Date and time selected in booking widget,"1. Fill in booking form: Name, Email, Phone
 2. Add any notes/reason for meeting
 3. Click 'Schedule' or 'Book Appointment'
 4. Verify confirmation","- Form submits successfully
@@ -210,7 +210,7 @@ TL-052,Booking Widget - Form Submission,Contact Page > Booking Widget,Critical,F
 - Confirmation email sent to user
 - Calendar invite received (if supported)
 - User can add to their calendar (Google, Outlook, etc.)",3m
-TL-053,Booking Widget - Timezone Handling,Contact Page > Booking Widget,High,Functional,Automated,"- Booking widget loaded","1. Check if timezone is detected or selectable
+TL-053,Booking Widget - Timezone Handling,Contact Page > Booking Widget,High,Functional,Specified,- Booking widget loaded,"1. Check if timezone is detected or selectable
 2. Select different timezone (if option exists)
 3. Verify time slots adjust accordingly
 4. Book appointment","- User's timezone auto-detected OR
@@ -218,39 +218,39 @@ TL-053,Booking Widget - Timezone Handling,Contact Page > Booking Widget,High,Fun
 - Time slots display in correct timezone
 - Confirmation shows timezone: '10:00 AM PST'
 - No confusion about meeting time",2m
-TL-054,Booking Widget - Conflict Prevention,Contact Page > Booking Widget,High,Functional,Manual,"- Multiple users booking simultaneously","1. User A selects time slot 10:00 AM
+TL-054,Booking Widget - Conflict Prevention,Contact Page > Booking Widget,High,Functional,Manual,- Multiple users booking simultaneously,"1. User A selects time slot 10:00 AM
 2. User B tries to select same slot
 3. User A completes booking
 4. Verify User B's view updates","- Booked slots become unavailable in real-time
 - User B sees updated availability
 - No double-booking possible
 - Clear message if slot becomes unavailable",3m
-TL-055,Booking Widget - Cancellation/Rescheduling,Contact Page > Booking Widget,High,Functional,Manual,"- Appointment already booked","1. Locate cancellation/reschedule link (in confirmation email or on site)
+TL-055,Booking Widget - Cancellation/Rescheduling,Contact Page > Booking Widget,High,Functional,Manual,- Appointment already booked,"1. Locate cancellation/reschedule link (in confirmation email or on site)
 2. Click link
 3. Select new date/time or cancel
 4. Verify changes","- Cancellation link works
 - User can reschedule easily
 - Cancellation confirmation sent
 - Slot becomes available again after cancellation",3m
-TL-056,Newsletter Signup - Display,Contact Page > Newsletter,Medium,Visual,Automated,"- Contact page loaded","1. Scroll through contact page
+TL-056,Newsletter Signup - Display,Contact Page > Newsletter,Medium,Visual,Specified,- Contact page loaded,"1. Scroll through contact page
 2. Locate newsletter signup form
 3. Verify elements are visible","- Newsletter section visible
 - Email input field present
 - Subscribe button present
 - Privacy policy link visible (if required by law)
 - Clear description of what user will receive",1m
-TL-057,Newsletter Signup - Valid Subscription,Contact Page > Newsletter,High,Functional,Automated,"- Newsletter section visible","1. Enter valid email: 'subscriber@example.com'
+TL-057,Newsletter Signup - Valid Subscription,Contact Page > Newsletter,High,Functional,Specified,- Newsletter section visible,"1. Enter valid email: 'subscriber@example.com'
 2. Click Subscribe button
 3. Wait for response","- Success message: 'You're subscribed!' or 'Check your email'
 - Confirmation email sent
 - User added to mailing list
 - No duplicate subscriptions (if already subscribed: 'You're already subscribed')",2m
-TL-058,Newsletter Signup - Invalid Email,Contact Page > Newsletter,High,Functional,Automated,"- Newsletter section visible","1. Enter invalid email: 'not-an-email'
+TL-058,Newsletter Signup - Invalid Email,Contact Page > Newsletter,High,Functional,Specified,- Newsletter section visible,"1. Enter invalid email: 'not-an-email'
 2. Click Subscribe
 3. Verify error","- Error message: 'Please enter a valid email'
 - Form does not submit
 - User can correct and resubmit",1m
-TL-059,Newsletter Signup - Already Subscribed,Contact Page > Newsletter,Medium,Functional,Automated,"- User already subscribed with email","1. Enter already-subscribed email
+TL-059,Newsletter Signup - Already Subscribed,Contact Page > Newsletter,Medium,Functional,Specified,- User already subscribed with email,"1. Enter already-subscribed email
 2. Click Subscribe
 3. Verify response","- Message: 'You're already subscribed!' or 'This email is already registered'
 - No error (friendly message)
@@ -265,7 +265,7 @@ TL-060,Newsletter Signup - GDPR Compliance,Contact Page > Newsletter,High,Legal,
 - Privacy policy link functional
 - Cannot subscribe without consent (if required)
 - Unsubscribe option mentioned",2m
-TL-061,Contact Info - Display,Contact Page > Contact Information,Medium,Visual,Automated,"- Contact page loaded","1. Locate contact information section
+TL-061,Contact Info - Display,Contact Page > Contact Information,Medium,Visual,Specified,- Contact page loaded,"1. Locate contact information section
 2. Verify all contact methods are displayed
 3. Check for accuracy","- Email address displayed: testifysolutionsinc@gmail.com
 - Social media links present (LinkedIn, Twitter/X, Telegram)
@@ -273,13 +273,13 @@ TL-061,Contact Info - Display,Contact Page > Contact Information,Medium,Visual,A
 - Phone number (if provided)
 - Business hours (if provided)
 - All information is up-to-date",1m
-TL-062,Contact Info - Email Link,Contact Page > Contact Information,Medium,Functional,Automated,"- Contact info visible","1. Click email address link
+TL-062,Contact Info - Email Link,Contact Page > Contact Information,Medium,Functional,Specified,- Contact info visible,"1. Click email address link
 2. Verify email client opens
 3. Check pre-populated fields","- Default email client opens
 - 'To:' field pre-populated with testifysolutionsinc@gmail.com
 - Subject line may be pre-filled (optional)
 - User can compose and send email",1m
-TL-063,Contact Page - Load Time Performance,Contact Page > Performance,Medium,Performance,Automated,"- Clear browser cache","1. Open DevTools Performance tab
+TL-063,Contact Page - Load Time Performance,Contact Page > Performance,Medium,Performance,Specified,- Clear browser cache,"1. Open DevTools Performance tab
 2. Navigate to contact page
 3. Measure page load time
 4. Check Largest Contentful Paint (LCP)","- Page loads in under 3 seconds on 4G

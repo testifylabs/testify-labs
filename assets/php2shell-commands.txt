@@ -1,0 +1,201 @@
+PHP2Shell: every command from the Testify Labs guide
+https://testifysolutions.net/php2shell-check-your-website-servers-and-patch-today/
+Last updated: October 27, 2026
+
+The checks only read settings and logs; the fix, stopgap and monitoring
+sections change your servers. Replace example names with your own.
+
+
+# --- 1. List everything that might run PHP -----------------------------------
+# (check-1-list-php.sh)
+
+# From your laptop: response headers sometimes reveal PHP (X-Powered-By: PHP/8.x).
+# No header doesn't mean no PHP. Replace the names with your own sites.
+for site in example.com www.example.com shop.example.com; do
+  echo "== $site"
+  curl -sI "https://$site" | grep -iE '^(x-powered-by|server):'
+done
+
+# On each server: is any PHP installed?
+command -v php php-fpm php-cgi 2>/dev/null
+ls -d /etc/php/* /etc/opt/remi/php* /opt/cpanel/ea-php* /opt/plesk/php/* 2>/dev/null
+
+
+# --- 2. Debian and Ubuntu ----------------------------------------------------
+# (check-2-debian-ubuntu.sh)
+
+# Refresh the package lists (doesn't change installed software)
+sudo apt update
+
+# Installed PHP packages and their full version strings
+dpkg -l | awk '/^ii/ && $2 ~ /^(php|libapache2-mod-php)/ {print $2, $3}'
+
+# Changelogs that mention either CVE: file names printed = fix installed
+zgrep -l -E 'CVE-2026-10961[89]' /usr/share/doc/php*/changelog.Debian.gz
+
+# PHP packages still waiting for an update: any output = not patched yet
+apt list --upgradable 2>/dev/null | grep -i php
+
+
+# --- 3. RHEL, AlmaLinux, Rocky and Amazon Linux ------------------------------
+# (check-3-rhel.sh)
+
+# Installed PHP packages
+rpm -qa 'php*' | sort
+
+# Does the changelog mention either CVE? Use a package name from the list above.
+rpm -q --changelog php-common | grep -E 'CVE-2026-10961[89]'
+
+# PHP updates still waiting (on Amazon Linux 2, use yum instead of dnf)
+sudo dnf check-update 'php*'
+
+
+# --- 4. Find the PHP that actually serves your sites -------------------------
+# (check-4-running-php.sh)
+
+# PHP and web server processes, with the time each one started
+ps -eo pid,lstart,cmd | grep -E '[p]hp-fpm|[p]hp-cgi|[l]sphp|[f]rankenphp|[a]pache2|[h]ttpd'
+
+# The version each PHP-FPM binary reports
+for b in /usr/sbin/php-fpm*; do [ -x "$b" ] && echo "$b: $("$b" -v | head -1)"; done
+
+# Is Apache running PHP as a module (mod_php)?
+apache2ctl -M 2>/dev/null | grep -i php || httpd -M 2>/dev/null | grep -i php
+
+# When were PHP packages last installed or upgraded?
+zgrep -hE ' (install|upgrade) (php|libapache2-mod-php)' /var/log/dpkg.log* 2>/dev/null | sort | tail -n 20   # Debian/Ubuntu
+rpm -qa --last 'php*' 2>/dev/null | head -n 20                                                             # RHEL family
+
+
+# --- 5. Containers -----------------------------------------------------------
+# (check-5-containers.sh)
+
+# Running containers and their images
+docker ps --format '{{.Names}}\t{{.Image}}'
+
+# PHP version inside each running container ("-" means no PHP command in the image).
+# Distro-based images may backport fixes, so check their packages as in step 2.
+for c in $(docker ps -q); do
+  printf '%s\t' "$(docker inspect -f '{{.Name}}' "$c")"
+  docker exec "$c" php -r 'echo PHP_VERSION, PHP_EOL;' 2>/dev/null || echo "-"
+done
+
+# Dockerfiles and Compose files in a repo that use PHP-based images
+grep -rniE --include='Dockerfile*' --include='*compose*.y*ml' \
+  '(^FROM|image:).*(php|wordpress|drupal|joomla|nextcloud|laravel)' .
+
+# Kubernetes: PHP-based images running in any namespace
+kubectl get pods -A -o jsonpath='{range .items[*]}{.metadata.namespace}{"\t"}{.metadata.name}{"\t"}{range .spec.containers[*]}{.image}{" "}{end}{"\n"}{end}' \
+  | grep -iE 'php|wordpress|drupal|joomla|nextcloud'
+
+
+# --- 7. Laptops and dev machines ---------------------------------------------
+# (check-7-laptops.sh)
+
+# macOS and Linux: every php on your PATH, and its version
+which -a php | while read -r p; do echo "$p: $("$p" -v | head -1)"; done
+
+# Homebrew PHP (php@8.1 and older have no fix)
+brew list --versions 2>/dev/null | grep -E '^php'
+
+# MAMP and XAMPP ship their own PHP
+ls -d /Applications/MAMP/bin/php/php* /Applications/XAMPP/xamppfiles/bin/php* 2>/dev/null
+
+# Windows (PowerShell): every php.exe on the C: drive, with its version
+Get-ChildItem -Path C:\ -Filter php.exe -Recurse -ErrorAction SilentlyContinue |
+  ForEach-Object { "$($_.FullName): $(& $_.FullName -v | Select-Object -First 1)" }
+
+
+# --- How to fix PHP2Shell ----------------------------------------------------
+# (fix.sh)
+
+# Debian and Ubuntu: upgrade every installed PHP package
+sudo apt update
+sudo apt install --only-upgrade $(dpkg -l | awk '/^ii/ && $2 ~ /^(php|libapache2-mod-php)/ {print $2}')
+
+# RHEL, AlmaLinux, Rocky and Amazon Linux 2023
+sudo dnf upgrade 'php*'
+
+# Restart (not reload) everything that runs PHP; keep only the lines for services you have
+sudo systemctl restart 'php*-fpm.service'
+sudo systemctl restart apache2        # httpd on the RHEL family
+sudo systemctl restart lsws           # LiteSpeed
+sudo systemctl restart frankenphp
+
+# Containers: pull the fixed base images, rebuild and redeploy
+docker compose build --pull && docker compose up -d
+
+
+# --- Stopgaps if you can't patch yet -----------------------------------------
+# (stopgap.ini)
+
+; PHP2Shell stopgaps from PHP's advisory. Not a fix: patch as soon as you can.
+; Add to your PHP-FPM pool file (for example /etc/php/8.3/fpm/pool.d/www.conf),
+; where php_admin_* settings can't be overridden by apps. Then restart PHP-FPM.
+
+php_admin_flag[session.upload_progress.enabled] = off
+
+; 8M for sites without uploads, 32M for sites with uploads.
+; Keep upload_max_filesize below post_max_size.
+php_admin_value[post_max_size] = 8M
+php_admin_value[upload_max_filesize] = 6M
+
+; Removes CVE-2026-109618's predictable trigger. Pair it with a container
+; or cgroup memory limit, and restore your normal value after patching.
+php_admin_value[memory_limit] = -1
+
+; Without PHP-FPM (mod_php or CLI), put the same settings in php.ini instead:
+;   session.upload_progress.enabled = 0
+;   post_max_size = 8M
+;   upload_max_filesize = 6M
+;   memory_limit = -1
+
+
+# --- Were you already hit by PHP2Shell? --------------------------------------
+# (hit-checks.sh)
+
+# Run these as root (sudo -i first) so the log file patterns can expand.
+# Log paths are the Debian/Ubuntu and RHEL defaults; adjust to yours.
+LOGS="/var/log/php*fpm*.log* /var/log/apache2/error.log* /var/log/httpd/error_log* /var/log/nginx/error.log*"
+
+# 1. PHP and Apache worker crashes since October 17
+journalctl --since 2026-10-17 | grep -iE 'segfault|SIGSEGV|SIGABRT|exited on signal|exit signal'
+zgrep -hiE 'segfault|SIGSEGV|SIGABRT|exited on signal|exit signal' $LOGS 2>/dev/null | tail -n 50
+
+# 2. Memory errors at request startup
+zgrep -h 'in Unknown on line 0' $LOGS 2>/dev/null | tail -n 50
+
+# 3. POST requests that ended in a server error (standard combined log format)
+zcat -f /var/log/nginx/access.log* /var/log/apache2/access.log* /var/log/httpd/access_log* 2>/dev/null \
+  | awk '$6 == "\"POST" && $9 ~ /^5/' | tail -n 50
+
+# 4. PHP files created or changed since October 17, and any PHP in upload folders
+find /var/www -name '*.php' -newermt 2026-10-17 -ls
+find /var/www -path '*upload*' -name '*.php' -ls
+
+# 5. What the web user is running and connected to (apache or nginx on the RHEL family)
+ps -u www-data -o pid,lstart,cmd
+ss -tnp state established | grep -E 'php|apache2|httpd'
+
+# 6. New cron jobs, timers, accounts and SSH keys since October 17
+find /etc/cron* /var/spool/cron /etc/systemd/system -newermt 2026-10-17 -ls 2>/dev/null
+find /etc/passwd /etc/group /etc/sudoers /etc/sudoers.d -newermt 2026-10-17 -ls 2>/dev/null
+find / -xdev -name authorized_keys -newermt 2026-10-17 -ls 2>/dev/null
+systemctl list-timers --all
+
+
+# --- To keep watching --------------------------------------------------------
+# (monitor.sh)
+
+# Log every program the web server user starts.
+# www-data is UID 33 on Debian and Ubuntu; check yours with: id -u www-data
+# (on the RHEL family the user is apache or nginx).
+sudo apt install auditd                 # RHEL family: sudo dnf install audit
+printf '%s\n' \
+  '-a always,exit -F arch=b64 -S execve -F uid=33 -k php-exec' \
+  '-a always,exit -F arch=b32 -S execve -F uid=33 -k php-exec' \
+  | sudo tee /etc/audit/rules.d/php-exec.rules
+sudo augenrules --load
+
+# Review what it caught, then forward /var/log/audit/ to your log service
+sudo ausearch -k php-exec -i | grep -E '^type=(EXECVE|PROCTITLE)' | tail -n 50

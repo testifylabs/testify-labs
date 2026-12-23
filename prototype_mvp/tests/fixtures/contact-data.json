@@ -1,0 +1,21 @@
+{
+  "routes": {
+    "contact": "/contact-us/",
+    "booking": "/contact-us/#booking-app"
+  },
+  "pageTitlePattern": "Contact",
+  "headingPattern": "Contact",
+  "form": {
+    "filterPattern": "Contact|Message|Submit",
+    "nameLabelPattern": "name",
+    "nameInputSelector": "input[name*=\"name\" i]",
+    "emailLabelPattern": "email",
+    "emailInputSelector": "input[type=\"email\" i]",
+    "submitLabelPattern": "submit|send",
+    "submitInputSelector": "input[type=\"submit\" i]",
+    "validationErrorPattern": "required|invalid|please|error"
+  },
+  "booking": {
+    "widgetSelector": "#booking-app, iframe[src*=\"calendly\"], iframe[src*=\"meetings\"], .booking-widget"
+  }
+}

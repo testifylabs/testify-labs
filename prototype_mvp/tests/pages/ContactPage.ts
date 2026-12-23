@@ -1,4 +1,5 @@
 import { Page, Locator } from '@playwright/test';
+import data from '../fixtures/contact-data.json';
 
 export class ContactPage {
   readonly page: Page;
@@ -8,22 +9,31 @@ export class ContactPage {
   readonly emailInput: Locator;
   readonly submitBtn: Locator;
   readonly bookingWidget: Locator;
-  
+
   constructor(page: Page) {
     this.page = page;
-    this.heading = page.getByRole('heading', { name: /Contact/i });
-    this.form = page.locator('form').filter({ hasText: /Contact|Message|Submit/i }).first();
-    this.nameInput = this.form.getByRole('textbox', { name: /name/i }).or(this.form.locator('input[name*="name" i]'));
-    this.emailInput = this.form.getByRole('textbox', { name: /email/i }).or(this.form.locator('input[type="email" i]'));
-    this.submitBtn = this.form.getByRole('button', { name: /submit|send/i }).or(this.form.locator('input[type="submit" i]'));
-    this.bookingWidget = page.locator('#booking-app, iframe[src*="calendly"], iframe[src*="meetings"], .booking-widget').first();
+    this.heading = page.getByRole('heading', { name: new RegExp(data.headingPattern, 'i') });
+    this.form = page
+      .locator('form')
+      .filter({ hasText: new RegExp(data.form.filterPattern, 'i') })
+      .first();
+    this.nameInput = this.form
+      .getByRole('textbox', { name: new RegExp(data.form.nameLabelPattern, 'i') })
+      .or(this.form.locator(data.form.nameInputSelector));
+    this.emailInput = this.form
+      .getByRole('textbox', { name: new RegExp(data.form.emailLabelPattern, 'i') })
+      .or(this.form.locator(data.form.emailInputSelector));
+    this.submitBtn = this.form
+      .getByRole('button', { name: new RegExp(data.form.submitLabelPattern, 'i') })
+      .or(this.form.locator(data.form.submitInputSelector));
+    this.bookingWidget = page.locator(data.booking.widgetSelector).first();
   }
 
   async goto() {
-    await this.page.goto('https://testifysolutions.net/contact-us/', { waitUntil: 'domcontentloaded' });
+    await this.page.goto(data.routes.contact, { waitUntil: 'domcontentloaded' });
   }
 
   async gotoBooking() {
-    await this.page.goto('https://testifysolutions.net/contact-us/#booking-app', { waitUntil: 'domcontentloaded' });
+    await this.page.goto(data.routes.booking, { waitUntil: 'domcontentloaded' });
   }
 }
