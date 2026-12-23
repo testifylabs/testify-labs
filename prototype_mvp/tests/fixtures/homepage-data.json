@@ -1,18 +1,69 @@
 {
+  "routes": {
+    "home": "/",
+    "about": "/about/",
+    "blog": "/blog/",
+    "contact": "/contact-us/",
+    "demo": "/demo/",
+    "bookingPathPattern": "/contact(?:-us)?/#booking-app",
+    "talentExternalPattern": "linkedin\\.com"
+  },
+  "navigation": {
+    "navName": "Primary",
+    "logoName": "Testify Labs",
+    "aboutLink": "About",
+    "blogLink": "Blog",
+    "contactLink": "Contact",
+    "talentLink": "Talent",
+    "headerCtaButton": "Book a demo",
+    "mobileMenuButton": "Open menu",
+    "mobileCloseMenuButton": "Close menu"
+  },
   "hero": {
-    "heading": "Enhance Your Software Product",
-    "subtext1": "Elevate your SDLC with our proprietary testing framework",
-    "subtext2": "Software Testing"
+    "sectionSelector": "#intro",
+    "eyebrow": "Autonomous Testing & On-Demand QA",
+    "heading": "Autonomous Software Testing, Backed by QA Experts",
+    "subtext": "Our testing agents explore your application",
+    "ctaButton": "Schedule a Demo",
+    "highlights": [
+      "Self-Healing End-to-End Tests",
+      "250\\+ Successful Deployments",
+      "On-Demand QA Experts"
+    ],
+    "triptychSources": {
+      "sidePattern": "testify-home-",
+      "centerPattern": "testify_logo"
+    }
   },
   "features": {
     "heading": "On-Demand Software Quality Assurance",
     "speed": "Speed",
+    "speedHeading": "Same Day Turnaround Time",
+    "speedDescriptionPattern": "most projects get results the same day",
     "flexibility": "Flexibility",
-    "reliability": "Reliability"
+    "flexibilityHeadingPattern": "Quality Delivered on Your Schedule",
+    "flexibilityDescriptionPattern": "Bring in expert testers only when you need them",
+    "reliability": "Reliability",
+    "reliabilityHeadingPattern": "Top Quality Service Providers",
+    "reliabilityDescriptionPattern": "Every request follows our standard QA protocol"
+  },
+  "demo": {
+    "headingPattern": "Agentic testing for your web app"
   },
   "cta": {
-    "heading": "Try On-Demand quality assurance",
-    "availability": "24/7 Availability",
-    "guarantee": "Immutable Guarantee"
+    "sectionSelector": ".wp-block-cover",
+    "heading": "Experience Quality by Testify Today",
+    "callouts": ["Tests that keep up with your UI", "QA experts when you need them"],
+    "scheduleDemoButton": "Schedule a Demo",
+    "bookingAnchorSelector": "#booking-app, [id*=\"booking\"]"
+  },
+  "faq": {
+    "sectionSelector": "#faq",
+    "heading": "FAQ",
+    "expectedCount": 6,
+    "firstQuestionPattern": "How do I get started",
+    "firstAnswerPattern": "Call or email our team",
+    "secondQuestionPattern": "commitment required",
+    "secondAnswerPattern": "no contract or minimum"
   }
 }

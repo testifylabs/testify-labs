@@ -8,6 +8,7 @@ export interface TestCase {
   Section: string;
   Priority: string;
   Type: string;
+  /** Automated when a spec exists, Specified when the catalog has no spec, Manual when it stays manual. */
   AutomationType: string;
   Preconditions: string;
   Steps: string;
