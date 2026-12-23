@@ -20,6 +20,7 @@ Find out why the scheduled "Daily Regression Run" workflow kept failing, and mak
 - `prototype_mvp/tests/initial_regression.spec.ts`, `prototype_mvp/tests/20260610_231700_testifysolutions_net_contact_regression.spec.ts`: homepage cases updated for the redesign. The contact spec has no net change from this work.
 - `Complete_Test_Suite/Testify_Labs_Homepage_Regression_Tests.csv`: TL-002, TL-003, TL-005 to TL-008, TL-012 and TL-013 updated to match the current site. IDs are unchanged.
 - `prototype_mvp/features/initial_regression_suite.feature`, `README.md`: documentation updated to match.
+- `package-lock.json`: compatible updates that clear one critical and one high npm advisory, which failed the CI audit step.
 
 ## Key decisions
 
@@ -29,6 +30,7 @@ Find out why the scheduled "Daily Regression Run" workflow kept failing, and mak
 - TL-010 and TL-011 (partner logos) are parked with `test.fixme` and an `obsolete` annotation, because that section no longer exists. Their catalog rows are unchanged until someone decides whether to retire or rewrite them.
 - TL-002 and TL-003 are skipped on the mobile projects because they cover the desktop header. TL-004 covers mobile navigation.
 - TL-004 now closes the mobile menu before clicking the logo, because the open overlay covers the header.
+- Both workflows are pinned to `ubuntu-24.04`, because Playwright 1.58.2 does not support Ubuntu 26.04, which `ubuntu-latest` now uses.
 
 ## Validation
 

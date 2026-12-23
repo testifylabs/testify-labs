@@ -886,7 +886,7 @@ def build_story() -> list:
     story.extend(section("07", "Two pipelines"))
     story.append(
         P(
-            "Both workflows run on ubuntu-latest with a 60-minute limit. Both check out the repo, install "
+            "Both workflows run on ubuntu-24.04 with a 60-minute limit. Both check out the repo, install "
             "the current Node LTS with the npm cache, restore a Playwright browser cache keyed by the lockfile, "
             "and run npm ci. CI_WORKERS is 2."
         )
